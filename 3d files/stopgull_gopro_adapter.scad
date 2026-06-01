@@ -16,6 +16,11 @@
 
 part = "adapter";          // "adapter" (full) or "coupon" (fit test, no fork)
 
+/* [View] */
+// Show one half of the part so the internal lightening pocket is visible.
+// Leave false for STL output. With View > Animate the cut rotates ($t).
+cutaway = false;
+
 /* ---------- measured base (the female part on the boat) ------------------ */
 base_od        = 60.07;    // A  outer rim  (true circle)
 post_d         = 13.89;    // E  centre post outer dia (true circle)
@@ -204,16 +209,7 @@ module coupon() {                 // fit test: short cap + boss + keys, no fork
     }
 }
 
-// CLI-only knob: -D 'cutaway=true' renders the part with one half removed so
-// the internal lightening pocket is visible. STL output should leave this at
-// false (default) so the printed mesh is intact.
-//
-// In the OpenSCAD GUI: toggle this via the Customizer (Window > Customizer).
-// To watch the slice rotate through the part, enable View > Animate at the
-// bottom of the window (Steps ~60, FPS ~15) — the $t variable drives the cut
-// angle below.
-cutaway = false;
-
+// (cutaway declared at the top so it shows up in the Customizer panel.)
 module the_part() {
     if (part == "adapter") adapter();
     else if (part == "coupon") coupon();
