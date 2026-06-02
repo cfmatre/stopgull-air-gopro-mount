@@ -1,136 +1,109 @@
-# CLAUDE.md — StopGull base → GoPro adapter
+# CLAUDE.md — repo context for Claude Code sessions
 
-Handoff notes to future-me. We're designing a 3D-printable **top piece** that drops
-onto the existing white **StopGull Air** base (the female part already mounted on the
-boat) and **twist-locks** the same way the seagull unit does, but presents a standard
-**GoPro fork** on top instead of the rotating arms. The base stays on the boat; we only
-print the top piece.
+This is a parametric **OpenSCAD** project: a 3D-printable top piece that
+twist-locks onto the existing StopGull Air seagull-deterrent base and presents
+a GoPro 3-prong fork. The base stays mounted to the boat; we only print the
+top. Geometry was hand-measured off the physical base — no upstream model
+exists.
 
-There is **no existing model** of any StopGull part anywhere (checked Printables,
-MakerWorld, Thangs, Cults3D, Thingiverse, GrabCAD, broad web). This is bespoke.
+## Layout
 
----
-
-## STATUS — read this first
-
-The current `.scad` / `.stl` are **geometrically close on the top-down footprint but the
-keys are WRONG**. What I generated are plain pegs with vertical walls. They drop into the
-slots but have **no undercut / radial locking feature**, so they lift straight back out —
-they don't actually lock. Everything else (cap OD, centre bore over the post, GoPro fork,
-key *footprint* and position) is right.
-
-**The unsolved piece is the radial side-section of the key + lip + hollow.** Next action
-is to draw that cross-section, have the user red-line it, then add the radial locking step
-to the key in the `.scad`.
-
----
-
-## Coordinate / convention used in the .scad
-
-- `z = 0` is the **base's top surface** (where the cap underside rests).
-- Keys protrude **down** (negative z). Body + boss + fork go **up** (positive z).
-- Top-down angles: the two slots are at 90° and 270° (arbitrary — user aligns at mount time).
-
----
-
-## Confirmed base geometry (top-down) — user verified
-
-Five concentric diameters. **A and E are true full circles. B, C, D exist only as arcs
-along the two slots — they are NOT full circles**, just the radii the keyway is built on.
-
-| Letter | Ø (mm) | What it is |
-|--------|--------|------------|
-| A | 60.07 | Outer rim, true circle. Our cap matches this OD (user wants 60). |
-| B | 48.54 | Keyway **outer** arc. The lip spans C→B. Key tucks under here. |
-| C | 44.51 | Lip / step inner edge. **Lip = the grey band from C to B.** |
-| D | 35.51 | Keyway **inner** arc. |
-| E | 13.89 | Centre **post**, true circle, **16.15 mm tall**. Alignment spigot. |
-
-### The keyway / slot (×2, 180° apart)
-- Each slot ≈ **14 mm along the arc** (measured down the middle of the slot).
-- Widest radial extent ≈ **7.00 mm** (the drop-in zone). Key should be **≤ 6.75 mm** radial.
-- The slot has a wide **"big square" drop-in** zone and a narrower **locked** zone.
-- **Lip** = the grey band (C→B), **flush with the base top surface**, **3.9 mm thick**.
-  It is the roof the key locks under.
-
-### Vertical / locking geometry — user verified, but cross-section still needed
-- The **big square is a deep pocket**, **~8 mm down**, opening into a **hollow** inside the base.
-- The **lip is only 3.9 mm thick** (the flush top band). Below it is **open hollow space**.
-- The key **drops the full depth** into the big square, then you **twist** a (small, unmeasurable)
-  angle and the key is captured.
-- Engagement is **RADIAL** — "keying out of the disc," **not** a foot running along the arc /
-  rotation direction. (User was explicit: it does not key along the rotation direction.)
-- The key is a **substantial body, not a thin hook**: ~**6–7 mm deep** (room for up to 8),
-  with **chamfered corners for easy entry**. It carries a **3.9 mm cut/step** that corresponds
-  to the lip. The base being hollow under the lip is **where the key grabs**.
-
-### STILL OPEN (resolve in the Code session)
-1. Exact **radial cross-section** of the key: where is the 3.9 mm step (outer face? inner face?),
-   and what on the base does it hook — does the lip roof a shoulder on the key, or does the key's
-   step catch a radial step on the base wall?
-2. How much **open space below the lip** (hollow depth) for the locking body to sit in.
-3. Confirm key vertical depth (6 vs 7 vs 8) and chamfer sizes.
-4. **Twist angle** is not measurable — leave parametric; the printed coupon is the gatekeeper.
-
-Plan: draw a **radial slice** (radius left→right, depth top→bottom) through one key + lip +
-hollow, user red-lines it exactly like the top-down drawing, then implement.
-
----
-
-## Derived build dimensions (current .scad)
-
-- Centre bore Ø = post 13.89 + `bore_cl` 0.40 = **14.29**, depth = 16.75 (clears 16.15 post).
-- Central boss OD **22** (sits between post 13.89 and slots 35.51 — clears both).
-- Boss top z = 19.25; GoPro fork sits on top of that.
-- Coupon overall: 54 mm dia, ~22.9 mm tall, ~13 cm³. Adapter: 60 mm dia, ~38.9 mm tall, ~17 cm³.
-- Both render watertight, single connected solid (keys fused to body).
-
----
-
-## Files in this project
-
-- `stopgull_gopro_adapter.scad` — parametric master. Edit this.
-- `coupon.stl` — fit-test puck: cap underside + bore + keys, **no fork**. Print FIRST.
-- `adapter.stl` — full part incl. GoPro fork.
-- (renders: `adapter_preview.png`, `coupon_underside.png` if downloaded)
-
-### Render commands (OpenSCAD CLI; Mac has it via `brew install openscad`)
 ```
-openscad -D 'part="coupon"'  -o coupon.stl  stopgull_gopro_adapter.scad
-openscad -D 'part="adapter"' -o adapter.stl stopgull_gopro_adapter.scad
+src/   — parametric OpenSCAD source (one file)
+stl/   — rendered STLs (regenerate; treat as build artefacts)
+images/— renderings, cross-section drawings, reference photos of the base
+README.md — public-facing; what it is, how to print, license
+LICENSE   — CC BY-SA 4.0
 ```
 
-### The knobs (top of the .scad)
-- `key_rad_w` 6.50 — key radial width (≤ ~6.75)
-- `key_thk` 3.60 — **CURRENTLY the whole peg height; must be reworked** into:
-  full key depth (~6–7 mm) **plus** a 3.9 mm lip-engagement step.
-- `key_arc` 13.2 — key length along the arc (< 14)
-- `bore_cl` 0.40 — bore clearance over the post
-- `gp_fingers` 3 — GoPro fork prongs (set 2 if the camera/QR needs 2-prong)
-- New params to add: `key_depth` (~6–7), `lip_thk` (3.9), `lip_undercut` (radial step size),
-  `key_chamfer`, `twist_clearance`.
+## Rendering
 
----
+OpenSCAD CLI on macOS lives inside the .app bundle:
 
-## What to change in the model (next session)
+```sh
+SCAD=/Applications/OpenSCAD-2021.01.app/Contents/MacOS/OpenSCAD
+$SCAD -D 'part="coupon"'  -o stl/coupon.stl  src/stopgull_gopro_adapter.scad
+$SCAD -D 'part="adapter"' -o stl/adapter.stl src/stopgull_gopro_adapter.scad
+```
 
-The key must stop being a plain extruded arc. It needs, in **radial** section:
-- full depth ~6–7 mm into the pocket,
-- a step/shoulder at the 3.9 mm level so that after the twist the **lip roofs the shoulder**
-  (or the key's step catches the base) — i.e. a real radial undercut that prevents lift-off,
-- chamfered lead-in corners.
+A watertight render reports `Simple: yes`. The adapter has `Volumes: 3` (outer
+shell + enclosed lightening void inside the cap); the coupon has `Volumes: 2`.
+Anything else means the model broke.
 
-Build it as a radial profile (2D in radius×depth) swept through the key's arc angle, rather
-than a plain `square` cross-section. Then re-test with the coupon.
+To render a preview/cutaway PNG, use the GUI's screenshot OR:
 
----
+```sh
+$SCAD -D 'part="adapter"' -D 'cutaway=true' \
+  --imgsize=1100,900 --camera=0,0,10,65,0,30,160 --colorscheme=Tomorrow \
+  -o images/adapter_cutaway.png src/stopgull_gopro_adapter.scad
+```
 
-## Print notes
-- Material: **ASA** (UV + salt air). PETG acceptable but worse UV.
-- Coupon: flat (cap on bed), no supports.
-- Adapter: fork up / cap on bed; supports only under the fork's rounded heads.
-- High infill on keys + fork (structural, loaded in shear by wind gusts); cap can be light.
+## Coordinate convention in the model
 
-## GoPro fork
-- Standard interface: 3 mm finger thickness, ~3 mm gaps, Ø5 thumbscrew hole.
-- Default = 3-prong male (mates a 2-prong quick-release). `gp_fingers = 2` for the other case.
+- `z = 0` is the base's top surface = the cap's underside (where the cap rests
+  on the base in real use).
+- **Keys protrude DOWN** (negative z, `0..-key_depth`). They hang into the
+  base's bayonet slots.
+- **Body goes UP** (positive z). Cap floor at `0..cap_floor_t`, lightening
+  pocket above that, top of cap at `cap_t = boss_top = bore_depth + roof_t`.
+- The GoPro fork sits on top of the cap at `z = boss_top`.
+
+Do **not** rotate the model in source for print orientation — that's the
+slicer's job. Source stays in functional orientation so anyone reading the
+model can reason about how it fits the base.
+
+## Measured base (don't change unless a different revision)
+
+Five letters used throughout the source and the top-view diagram:
+
+| Letter | Ø (mm) | What |
+|--------|--------|------|
+| A | 60.07 | Outer rim, true circle |
+| B | 48.54 | Keyway outer arc (key foot reaches here) |
+| C | 44.51 | Lip inner edge (key STEP sits here) |
+| D | 35.51 | Keyway inner arc |
+| E | 13.89 | Centre post (h=16.15) |
+
+The lip spans the band C..B at the top of the slot, is 3.9 mm thick in z, and
+roofs an ~8 mm deep hollow under it. The slot arc is ~14 mm long; half is the
+drop-in pocket (full radial width D..B at the top), half is the locked zone
+where the lip overhangs. Cap orientation at mount time is by eye — twist angle
+is not modelled.
+
+## Key design (the L-profile)
+
+The keys are `rotate_extrude`s of an L-shaped polygon (`arc_tab()`):
+
+- **Leg** (top, near the cap underside): D..C radial — fits through the gap
+  above the slot in the locked zone where the lip leaves D..C open.
+- **Foot** (bottom, deeper into the cavity): D..B radial — wider, sits in the
+  hollow under the lip. The lip roofs the foot → radial undercut → locked.
+- **Step** at radius C is the locking shoulder. With `cl_lip_z = 0.2`, the
+  step sits 0.2 mm below the lip's underside.
+
+`top_edge_style` (chamfer/fillet/none) on the outer top edge of the cap is
+mirrored on the lightening pocket's outer-top corner, so the wall thickness
+stays uniform under the chamfer instead of pinching thinner.
+
+## Customizer groups (top of the .scad)
+
+- **View** — `cutaway` toggle (animate with `$t` via View → Animate).
+- **Measured base** — letter dimensions, plus `lip_thk`, `cavity_depth`,
+  `slot_arc_len`.
+- **Fit knobs** — clearances. Tune on the coupon: `bore_cl`, `cl_inner`,
+  `cl_outer`, `cl_step`, `cl_lip_z`, `chamfer_lead`.
+- **Body / hollow cap** — `cap_floor_t`, `boss_d`, `roof_t`, `hollow_*`.
+- **Top edge** — `top_edge_style`, `top_edge_size`. Practical max ~2.5 mm
+  before it shrinks the lightening pocket meaningfully.
+- **Bore** — `bore_depth_set` (currently 18; gives 1.85 mm air over the post).
+- **GoPro fork** — finger count, thicknesses, hole size.
+
+## House rules
+
+- Don't auto-commit. Each `git commit` needs explicit user OK in the same
+  conversation (also enforced at the harness via `permissions.ask`).
+- Don't rotate the model for print orientation in the .scad source.
+- When changing geometry that affects wall thickness, check the cutaway
+  PNG (`-D cutaway=true`). Volumes should be 3 (outer + enclosed void).
+- STL files are artefacts — fine to commit a refresh, but also fine to leave
+  the user to re-render. Always re-render after a geometry change.

@@ -6,12 +6,12 @@
 //  3-prong fork on top. Units: mm.
 //
 //  WORKFLOW: print `part="coupon"` first (cheap, ~10 min) and check the fit
-//  on the base. Tune the four clearance knobs below, re-print the coupon if
+//  on the base. Tune the clearance knobs below, re-print the coupon if
 //  needed, THEN render `part="adapter"` for the real thing.
 //
-//  Render from a terminal:
-//    openscad -D 'part="coupon"'  -o coupon.stl  stopgull_gopro_adapter.scad
-//    openscad -D 'part="adapter"' -o adapter.stl stopgull_gopro_adapter.scad
+//  Render from the repo root:
+//    openscad -D 'part="coupon"'  -o stl/coupon.stl  src/stopgull_gopro_adapter.scad
+//    openscad -D 'part="adapter"' -o stl/adapter.stl src/stopgull_gopro_adapter.scad
 // ===========================================================================
 
 part = "adapter";          // "adapter" (full) or "coupon" (fit test, no fork)
