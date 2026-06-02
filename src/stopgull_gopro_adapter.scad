@@ -267,11 +267,13 @@ module adapter() {
     }
 }
 
-module coupon() {                 // fit test: short cap + boss + keys, no fork
+module coupon() {
+    // Fit-test puck: just the cap floor disc + two L-keys + centre bore.
+    // No boss, no fork. Verifies key geometry and bore clearance only.
+    // Print time ~5 min.
     difference() {
         union() {
-            cap(54, cap_floor_t);  // intentionally short: just the disc + keys
-            boss();
+            cap(54, cap_floor_t);
             keys();
         }
         bore();
