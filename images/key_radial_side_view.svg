@@ -1,218 +1,200 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" font-family="-apple-system, Helvetica, Arial, sans-serif">
-  <!-- ============================================================== -->
-  <!--  StopGull base + GoPro adapter key                             -->
-  <!--  RADIAL cross-section through ONE key in the LOCKED position.  -->
-  <!--                                                                -->
-  <!--  Scale: 1 mm = 10 px. Centreline x=110. z=0 baseline y=400.    -->
-  <!--  Printed part (cap/boss/key): BLUE hatch. Base/post: GREY.     -->
-  <!-- ============================================================== -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 700" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <!--
+    Radial cross-section through one key in the LOCKED position.
+    Scale: 1 mm = 10 px.  Centreline x = 110.  z = 0 baseline y = 400.
+    Derived coords (all from centreline):
+      E/2  =  6.945 mm → x = 179.45    D/2 = 17.755 → x = 287.55
+      C/2  = 22.255 mm → x = 332.55    B/2 = 24.270 → x = 352.70
+      A/2  = 30.035 mm → x = 410.35
+    Key (locked):
+      r_in  = D/2+0.30 = 18.055 → x = 290.55
+      r_mid = C/2-0.30 = 21.955 → x = 329.55    (STEP shoulder)
+      r_out = B/2-0.30 = 23.970 → x = 349.70
+      step z = -(lip_thk+cl_lip_z) = -4.1 mm  → y = 441
+      foot bottom z = -key_depth = -7.0 mm     → y = 470
+      chamfer 0.6 mm = 6 px on foot bottom corners
+  -->
 
   <defs>
     <pattern id="hatch_base" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
-      <rect width="6" height="6" fill="#e9ecef"/>
+      <rect width="6" height="6" fill="#eaecef"/>
       <line x1="0" y1="0" x2="0" y2="6" stroke="#adb5bd" stroke-width="1"/>
     </pattern>
     <pattern id="hatch_key" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-45)">
       <rect width="6" height="6" fill="#e7f1ff"/>
       <line x1="0" y1="0" x2="0" y2="6" stroke="#4d8ee0" stroke-width="1"/>
     </pattern>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
-            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,1 L9,5 L0,9 z" fill="#333"/>
     </marker>
-    <marker id="dim" viewBox="0 0 10 10" refX="5" refY="5"
-            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,3 L9,5 L0,7 z" fill="#555"/>
+    <marker id="dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,3 L9,5 L0,7 z" fill="#666"/>
+    </marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c92a2a"/>
     </marker>
   </defs>
 
-  <!-- Title block -->
-  <text x="20" y="28" font-size="18" font-weight="600">StopGull adapter — radial cross-section (LOCKED position, v2)</text>
-  <text x="20" y="50" font-size="12" fill="#555">Looking edge-on at one key. Disc centre on the left; radius increases right. Vertical = Z (cap above, base below). v2: full-height cap + bore depth 18.</text>
+  <!-- ===== Title ===== -->
+  <text x="20" y="28" font-size="17" font-weight="600">StopGull adapter — radial cross-section (LOCKED position)</text>
+  <text x="20" y="48" font-size="12" fill="#666">Disc centre on the left; radius increases right. Vertical = Z (cap up, base down).</text>
 
-  <!-- Legend -->
-  <g transform="translate(20, 72)">
-    <rect x="0"   y="0" width="14" height="10" fill="url(#hatch_key)" stroke="#1e4ea2"/>
-    <text x="20"  y="10" font-size="11" fill="#1e4ea2">printed adapter (cap, boss, key)</text>
-    <rect x="220" y="0" width="14" height="10" fill="url(#hatch_base)" stroke="#555"/>
-    <text x="240" y="10" font-size="11" fill="#555">existing base + post (StopGull)</text>
-    <rect x="430" y="0" width="14" height="10" fill="#ced4da" stroke="#333"/>
-    <text x="450" y="10" font-size="11" fill="#333">lip (base, highlighted)</text>
+  <!-- ===== Legend ===== -->
+  <g transform="translate(20,65)">
+    <rect x="0"   y="0" width="13" height="10" fill="url(#hatch_key)"  stroke="#1e4ea2"/>
+    <text x="18"  y="10" font-size="11" fill="#1e4ea2">printed adapter</text>
+    <rect x="145" y="0" width="13" height="10" fill="url(#hatch_base)" stroke="#666"/>
+    <text x="163" y="10" font-size="11" fill="#555">existing base / post</text>
+    <rect x="308" y="0" width="13" height="10" fill="#ced4da" stroke="#555"/>
+    <text x="326" y="10" font-size="11" fill="#555">lip</text>
   </g>
 
   <!-- ===== Reference lines ===== -->
-  <!-- Centreline (post axis) -->
-  <line x1="110" y1="120" x2="110" y2="730" stroke="#888" stroke-width="1" stroke-dasharray="6 3"/>
-  <text x="115" y="132" font-size="10" fill="#666">centreline (post axis)</text>
+  <line x1="110" y1="115" x2="110" y2="692" stroke="#ccc" stroke-width="0.8" stroke-dasharray="5 3"/>
+  <text x="115" y="127" font-size="10" fill="#aaa">centreline</text>
+  <line x1="110" y1="400" x2="730" y2="400" stroke="#bbb" stroke-width="0.6" stroke-dasharray="3 3"/>
+  <text x="696" y="396" font-size="10" fill="#aaa">z = 0</text>
 
-  <!-- z = 0 baseline -->
-  <line x1="110" y1="400" x2="730" y2="400" stroke="#888" stroke-width="0.6" stroke-dasharray="3 3"/>
-  <text x="700" y="396" font-size="10" fill="#666">z = 0</text>
+  <!-- ===== BASE — solid material (grey hatch) ===== -->
+  <!-- Inner solid: r=0..D/2 -->
+  <rect x="110"   y="400" width="177.55" height="100" fill="url(#hatch_base)" stroke="#666" stroke-width="1"/>
+  <!-- Rim: r=B/2..A/2 -->
+  <rect x="352.7" y="400" width="57.65"  height="100" fill="url(#hatch_base)" stroke="#666" stroke-width="1"/>
+  <!-- Lip: r=C/2..B/2, z=0..-3.9 mm (y=400..439) — highlighted -->
+  <rect x="332.55" y="400" width="20.15" height="39" fill="#ced4da" stroke="#555" stroke-width="1"/>
 
-  <!-- ===== Existing base material (GREY) ===== -->
-  <!-- Post (centre, sticks up through cap bore) -->
-  <!-- E/2=6.945; x=110..179.45. Post height 16.15; top y = 400 - 161.5 = 238.5 -->
-  <rect x="110" y="238.5" width="69.45" height="161.5" fill="url(#hatch_base)" stroke="#555" stroke-width="1"/>
-  <text x="118" y="300" font-size="11" fill="#333" font-weight="600">POST (E)</text>
+  <!-- Cavity outline walls -->
+  <line x1="287.55" y1="400" x2="287.55" y2="480" stroke="#666" stroke-width="1"/>   <!-- D inner wall -->
+  <line x1="332.55" y1="439" x2="352.7"  y2="439" stroke="#666" stroke-width="1"/>   <!-- lip underside -->
+  <line x1="352.7"  y1="439" x2="352.7"  y2="480" stroke="#666" stroke-width="1"/>   <!-- B outer wall -->
 
-  <!-- Base disc below z=0 (full annulus). Drawn as base material everywhere except the cavity. -->
-  <!-- Inner band: r=0..D/2=17.755; x=110..287.55. Solid base. -->
-  <rect x="110" y="400" width="177.55" height="100" fill="url(#hatch_base)" stroke="#555" stroke-width="1"/>
-  <!-- Outer band: r=B/2..A/2=24.27..30.035; x=352.7..410.35. Rim. -->
-  <rect x="352.7" y="400" width="57.65" height="100" fill="url(#hatch_base)" stroke="#555" stroke-width="1"/>
-  <!-- Lip: r=C/2..B/2=22.255..24.27; x=332.55..352.7; z=0..-3.9 (y=400..439). Highlighted darker grey. -->
-  <rect x="332.55" y="400" width="20.15" height="39" fill="#ced4da" stroke="#333" stroke-width="1"/>
-  <!-- Cavity outlines (the hollow under the lip and the inner-cavity wall) -->
-  <line x1="287.55" y1="400" x2="287.55" y2="490" stroke="#333" stroke-width="1"/>      <!-- inner cavity wall (D) -->
-  <line x1="352.7"  y1="439"  x2="352.7"  y2="490" stroke="#333" stroke-width="1"/>     <!-- outer cavity wall below lip (B) -->
-  <line x1="332.55" y1="439"  x2="352.7"  y2="439" stroke="#333" stroke-width="1"/>     <!-- lip underside -->
-  <line x1="287.55" y1="490"  x2="352.7"  y2="490" stroke="#333" stroke-width="1"/>     <!-- cavity floor -->
-  <text x="200" y="455" font-size="11" fill="#333" font-weight="600">BASE</text>
-  <text x="365" y="455" font-size="11" fill="#333" font-weight="600">RIM</text>
+  <!-- POST — base material protruding up through bore -->
+  <!-- E/2=6.945; post_h=16.15 mm → top y=238.5 -->
+  <rect x="110" y="238.5" width="69.45" height="161.5" fill="url(#hatch_base)" stroke="#666" stroke-width="1"/>
 
-  <!-- ===== Printed part (BLUE) ===== -->
-  <!-- Cap — now Ø60 full-height (z=0..20.5, y=195..400). Bore goes up to z=18 -->
-  <!-- (y=220). Internal lightening pocket: r=11..27.5, z=4..18 (x=220..385, y=220..360). -->
-  <!-- Four material rectangles in radial cross-section:                                -->
-  <!--   A: top floor above the bore   x=110..181.45, y=195..220                        -->
-  <!--   B: boss column                x=181.45..220, y=195..400                        -->
-  <!--   C-top: top floor above pocket x=220..385,    y=195..220                        -->
-  <!--   C-bot: cap floor              x=220..385,    y=360..400                        -->
-  <!--   D: outer skirt                x=385..410.35, y=195..400                        -->
-  <rect x="110"    y="195" width="71.45"  height="25"  fill="url(#hatch_key)" stroke="#1e4ea2" stroke-width="1"/>
-  <rect x="181.45" y="195" width="38.55"  height="205" fill="url(#hatch_key)" stroke="#1e4ea2" stroke-width="1"/>
-  <rect x="220"    y="195" width="165"    height="25"  fill="url(#hatch_key)" stroke="#1e4ea2" stroke-width="1"/>
+  <!-- Base labels -->
+  <text x="190" y="457" font-size="11" fill="#555" font-weight="600">BASE</text>
+  <text x="362" y="457" font-size="11" fill="#555" font-weight="600">RIM</text>
+  <text x="118" y="308" font-size="10" fill="#555" font-weight="600">POST</text>
+  <text x="118" y="321" font-size="10" fill="#555">(E)</text>
+
+  <!-- ===== CAP — printed part (blue hatch) ===== -->
+  <!-- Bore void first: bore_d/2=7.145, bore_depth=18 mm → y=220..400 -->
+  <rect x="110" y="220" width="71.45" height="180" fill="white" stroke="none"/>
+  <!-- Top floor: full width, roof_t=2.5 mm (y=195..220) -->
+  <rect x="110"    y="195" width="300.35" height="25"  fill="url(#hatch_key)" stroke="#1e4ea2" stroke-width="1"/>
+  <!-- Boss column / inner pocket wall (x=181.45..220, bore_depth height) -->
+  <rect x="181.45" y="220" width="38.55"  height="180" fill="url(#hatch_key)" stroke="#1e4ea2" stroke-width="1"/>
+  <!-- Cap floor: cap_floor_t=4 mm (y=360..400) -->
   <rect x="220"    y="360" width="165"    height="40"  fill="url(#hatch_key)" stroke="#1e4ea2" stroke-width="1"/>
-  <rect x="385"    y="195" width="25.35"  height="205" fill="url(#hatch_key)" stroke="#1e4ea2" stroke-width="1"/>
+  <!-- Outer skirt: hollow_wall_t=2.5 mm -->
+  <rect x="385"    y="220" width="25.35"  height="180" fill="url(#hatch_key)" stroke="#1e4ea2" stroke-width="1"/>
+  <!-- Lightening pocket void (enclosed, inside cap) -->
+  <rect x="220"    y="220" width="165"    height="140" fill="white"
+        stroke="#4d8ee0" stroke-width="0.7" stroke-dasharray="5 3"/>
 
-  <!-- Lightening pocket outline (enclosed void) -->
-  <rect x="220" y="220" width="165" height="140" fill="none" stroke="#1e4ea2" stroke-width="0.6" stroke-dasharray="4 3"/>
-  <text x="245" y="293" font-size="11" fill="#1e4ea2" font-weight="600">LIGHTENING POCKET</text>
-  <text x="245" y="307" font-size="10" fill="#4d6ea2" font-style="italic">enclosed void, ~28 cm³ saved</text>
+  <!-- Post renders on top of bore void -->
+  <rect x="110" y="238.5" width="69.45" height="161.5" fill="url(#hatch_base)" stroke="#666" stroke-width="1"/>
 
-  <text x="250" y="380" font-size="11" fill="#1e4ea2" font-weight="600">CAP FLOOR (4 mm)</text>
-  <text x="250" y="212" font-size="10" fill="#1e4ea2">TOP FLOOR (2.5)</text>
-  <text x="155" y="280" font-size="9"  fill="#1e4ea2" transform="rotate(-90 155 280)">BOSS COLUMN (Ø22)</text>
-  <text x="397" y="305" font-size="9"  fill="#1e4ea2" transform="rotate(-90 397 305)">SKIRT (2.5)</text>
+  <!-- Cap labels -->
+  <text x="244" y="290" font-size="11" fill="#1e4ea2" font-weight="600">LIGHTENING</text>
+  <text x="244" y="305" font-size="11" fill="#1e4ea2" font-weight="600">POCKET</text>
+  <text x="244" y="381" font-size="10" fill="#1e4ea2">CAP FLOOR (4 mm)</text>
+  <text x="244" y="210" font-size="10" fill="#1e4ea2">TOP FLOOR (2.5)</text>
+  <text x="155" y="280" font-size="9"  fill="#1e4ea2" transform="rotate(-90 155 280)">BOSS (Ø22)</text>
+  <text x="397" y="317" font-size="9"  fill="#1e4ea2" transform="rotate(-90 397 317)">SKIRT (2.5)</text>
 
-  <!-- (fork omitted — focus is the key) -->
-
-  <!-- ===== THE KEY (L-shape, locked position) ===== -->
-  <!-- Coords (1mm=10px), z=0 at y=400 -->
-  <!-- LEG r in [D/2+0.30, C/2-0.30] = [18.055, 21.955]; x = 280.55..319.55 -->
-  <!--     z in [0, -(lip_thk+cl_lip_z)] = [0, -4.10]; y = 400..441 -->
-  <!-- FOOT r in [D/2+0.30, B/2-0.30] = [18.055, 23.97]; x = 280.55..339.7 -->
-  <!--      z in [-4.10, -7.0]; y = 441..470 -->
-  <!-- chamfer 0.6 mm = 6 px on foot's bottom-inner and bottom-outer corners -->
+  <!-- ===== KEY — L-shape, seated in cavity (locked position) ===== -->
+  <!-- LEG: r=r_in..r_mid, z=0..−4.1 mm  (y=400..441) sits in D..C gap above lip    -->
+  <!-- FOOT: r=r_in..r_out, z=−4.1..−7.0 mm (y=441..470) sits under lip, captured   -->
   <polygon points="
-      286.55,470
-      333.7,470
-      339.7,464
-      339.7,441
-      319.55,441
-      319.55,400
-      280.55,400
-      280.55,464
-    " fill="url(#hatch_key)" stroke="#1e4ea2" stroke-width="1.4"/>
+    296.55,470
+    343.70,470
+    349.70,464
+    349.70,441
+    329.55,441
+    329.55,400
+    290.55,400
+    290.55,464"
+    fill="url(#hatch_key)" stroke="#1e4ea2" stroke-width="1.5"/>
+  <text x="295" y="425" font-size="11" fill="#1e4ea2" font-weight="700">LEG</text>
+  <text x="302" y="461" font-size="11" fill="#1e4ea2" font-weight="700">FOOT</text>
 
-  <text x="285" y="425" font-size="11" fill="#1e4ea2" font-weight="700">LEG</text>
-  <text x="298" y="460" font-size="11" fill="#1e4ea2" font-weight="700">FOOT</text>
+  <!-- ===== Callout arrows ===== -->
+  <!-- LIP -->
+  <line x1="490" y1="416" x2="345" y2="416" stroke="#333" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="495" y="413" font-size="11" fill="#333" font-weight="600">LIP — C..B band, 3.9 mm</text>
+  <text x="495" y="427" font-size="10" fill="#666">Roofs the foot → captures the key.</text>
 
-  <!-- ===== Callouts to specific features ===== -->
-  <!-- LIP arrow + text -->
-  <line x1="500" y1="418" x2="355" y2="418" stroke="#333" stroke-width="1" marker-end="url(#arrow)"/>
-  <text x="505" y="416" font-size="11" fill="#333" font-weight="600">LIP — the C..B band, 3.9 thick</text>
-  <text x="505" y="430" font-size="10" fill="#666">It is the roof that captures the foot.</text>
+  <!-- STEP (locking shoulder at r_mid, z=−4.1 mm) -->
+  <line x1="490" y1="455" x2="329.55" y2="441" stroke="#c92a2a" stroke-width="1.2" marker-end="url(#red)"/>
+  <text x="495" y="452" font-size="11" fill="#c92a2a" font-weight="700">STEP — locking shoulder (r_mid)</text>
+  <text x="495" y="466" font-size="10" fill="#666">0.2 mm below lip — radial undercut.</text>
 
-  <!-- STEP arrow (the locking shoulder, top of foot at r=r_mid) -->
-  <line x1="500" y1="460" x2="322" y2="442" stroke="#c92a2a" stroke-width="1.2" marker-end="url(#arrow)"/>
-  <text x="505" y="456" font-size="11" fill="#c92a2a" font-weight="700">STEP — locking shoulder</text>
-  <text x="505" y="470" font-size="10" fill="#666">Sits 0.2 mm below the lip — radial undercut.</text>
+  <!-- ===== Z-dimension brackets (right of figure) ===== -->
+  <!-- Extension leaders (faint dashes) -->
 
-  <!-- CAVITY label inside the hollow -->
-  <text x="293" y="485" font-size="10" fill="#666" font-style="italic">cavity (hollow)</text>
-
-  <!-- ===== Z (vertical) dimensions, staggered horizontally ===== -->
-  <!-- lip_thk: x=775, y=400..439 -->
-  <line x1="375" y1="400" x2="775" y2="400" stroke="#bbb" stroke-width="0.4" stroke-dasharray="2 2"/>
-  <line x1="355" y1="439" x2="775" y2="439" stroke="#bbb" stroke-width="0.4" stroke-dasharray="2 2"/>
-  <line x1="775" y1="400" x2="775" y2="439" stroke="#555" stroke-width="0.6"
+  <!-- lip_thk bracket -->
+  <line x1="752" y1="400" x2="752" y2="439" stroke="#666" stroke-width="0.7"
         marker-start="url(#dim)" marker-end="url(#dim)"/>
-  <text x="783" y="423" font-size="11" fill="#555">lip_thk = 3.9</text>
+  <text x="759" y="423" font-size="11" fill="#555">lip_thk = 3.9</text>
 
-  <!-- foot_h: x=825, y=441..470 (next to foot) -->
-  <line x1="345" y1="441" x2="825" y2="441" stroke="#bbb" stroke-width="0.4" stroke-dasharray="2 2"/>
-  <line x1="345" y1="470" x2="825" y2="470" stroke="#bbb" stroke-width="0.4" stroke-dasharray="2 2"/>
-  <line x1="825" y1="441" x2="825" y2="470" stroke="#555" stroke-width="0.6"
+  <!-- key_depth bracket (blue) -->
+  <line x1="808" y1="400" x2="808" y2="470" stroke="#1e4ea2" stroke-width="0.8"
         marker-start="url(#dim)" marker-end="url(#dim)"/>
-  <text x="833" y="458" font-size="11" fill="#555">foot_h ≈ 2.9</text>
+  <text x="815" y="437" font-size="11" fill="#1e4ea2">key_depth</text>
+  <text x="815" y="451" font-size="11" fill="#1e4ea2">= 7.0</text>
 
-  <!-- cavity_depth: x=890, y=400..490 -->
-  <line x1="293" y1="490" x2="890" y2="490" stroke="#bbb" stroke-width="0.4" stroke-dasharray="2 2"/>
-  <line x1="890" y1="400" x2="890" y2="490" stroke="#555" stroke-width="0.6"
-        marker-start="url(#dim)" marker-end="url(#dim)"/>
-  <text x="898" y="450" font-size="11" fill="#555">cavity_depth ≈ 8.0</text>
-
-  <!-- key_depth: x=945, y=400..470 (full key height) -->
-  <line x1="945" y1="400" x2="945" y2="470" stroke="#1e4ea2" stroke-width="0.7"
-        marker-start="url(#dim)" marker-end="url(#dim)"/>
-  <text x="953" y="438" font-size="11" fill="#1e4ea2">key_depth = 7.0</text>
-
-  <!-- ===== Side panel: how it locks (top-right, fully clear of figure & dims) ===== -->
-  <g transform="translate(1000, 160)">
-    <rect x="-10" y="-25" width="195" height="220" fill="#f8f9fa" stroke="#ced4da"/>
-    <text x="0" y="-8" font-size="12" font-weight="700" fill="#333">How the lock works</text>
-
-    <text x="0" y="14" font-size="11" font-weight="600" fill="#333">1. Drop-in sector</text>
-    <text x="0" y="30" font-size="10" fill="#555">In that half of the slot the</text>
-    <text x="0" y="44" font-size="10" fill="#555">C..B band is cut away at</text>
-    <text x="0" y="58" font-size="10" fill="#555">the top, so the whole L-key</text>
-    <text x="0" y="72" font-size="10" fill="#555">drops straight down.</text>
-
-    <text x="0" y="96" font-size="11" font-weight="600" fill="#333">2. Twist</text>
-    <text x="0" y="112" font-size="10" fill="#555">The foot swings under</text>
-    <text x="0" y="126" font-size="10" fill="#555">the lip (this view).</text>
-
-    <text x="0" y="150" font-size="11" font-weight="600" fill="#333">3. Captured</text>
-    <text x="0" y="166" font-size="10" fill="#555">Step catches the lip's</text>
-    <text x="0" y="180" font-size="10" fill="#555">underside — radial undercut.</text>
+  <!-- ===== How the lock works panel ===== -->
+  <g transform="translate(760, 148)">
+    <rect x="-8" y="-22" width="210" height="230" rx="3" fill="#f8f9fa" stroke="#dee2e6"/>
+    <text x="0" y="-6" font-size="12" font-weight="700" fill="#222">How the lock works</text>
+    <text x="0" y="14"  font-size="11" font-weight="600" fill="#333">1. Drop-in</text>
+    <text x="0" y="30"  font-size="10" fill="#555">Keys align with the open D..B</text>
+    <text x="0" y="44"  font-size="10" fill="#555">half of each slot; cap drops down.</text>
+    <text x="0" y="66"  font-size="11" font-weight="600" fill="#333">2. Twist</text>
+    <text x="0" y="82"  font-size="10" fill="#555">Foot swings under the lip</text>
+    <text x="0" y="96"  font-size="10" fill="#555">(this cross-section view).</text>
+    <text x="0" y="118" font-size="11" font-weight="600" fill="#333">3. Captured</text>
+    <text x="0" y="134" font-size="10" fill="#555">STEP (r_mid) catches the lip</text>
+    <text x="0" y="148" font-size="10" fill="#555">underside — radial undercut.</text>
+    <text x="0" y="174" font-size="10" fill="#999" font-style="italic">bore_depth = 18 mm</text>
+    <text x="0" y="188" font-size="10" fill="#999" font-style="italic">→ 1.85 mm air over post tip.</text>
+    <text x="0" y="202" font-size="10" fill="#999" font-style="italic">Keys + cap underside carry load.</text>
   </g>
 
-  <!-- ===== Horizontal radial dimensions (A, B, C, D, E) — bottom band ===== -->
-  <!-- All measured from centreline (x=110). Use distinct y rows. -->
-  <line x1="110"    y1="555" x2="410.35" y2="555" stroke="#555" stroke-width="0.6"
-        marker-start="url(#dim)" marker-end="url(#dim)"/>
-  <text x="260" y="550" font-size="11" fill="#555" text-anchor="middle">A — Ø 60.07 (rim, full)</text>
+  <!-- ===== A–E radial dimensions — staggered lines, left-aligned labels ===== -->
+  <text x="112" y="516" font-size="10" fill="#999">radii (from centreline):</text>
 
-  <line x1="110" y1="585" x2="352.7" y2="585" stroke="#555" stroke-width="0.6"
+  <!-- A  Ø 60.07 -->
+  <line x1="110" y1="531" x2="410.35" y2="531" stroke="#666" stroke-width="0.6"
         marker-start="url(#dim)" marker-end="url(#dim)"/>
-  <text x="230" y="580" font-size="11" fill="#555" text-anchor="middle">B — Ø 48.54 (foot outer / cavity outer)</text>
+  <line x1="410.35" y1="531" x2="418" y2="531" stroke="#ccc" stroke-width="0.5" stroke-dasharray="2 2"/>
+  <text x="422" y="535" font-size="11" fill="#222" text-anchor="start"><tspan font-weight="700">A</tspan>  Ø 60.07  outer rim</text>
 
-  <line x1="110" y1="615" x2="332.55" y2="615" stroke="#555" stroke-width="0.6"
+  <!-- B  Ø 48.54 -->
+  <line x1="110" y1="556" x2="352.7" y2="556" stroke="#666" stroke-width="0.6"
         marker-start="url(#dim)" marker-end="url(#dim)"/>
-  <text x="220" y="610" font-size="11" fill="#555" text-anchor="middle">C — Ø 44.51 (lip inner / key STEP)</text>
+  <line x1="352.7" y1="556" x2="418" y2="556" stroke="#ccc" stroke-width="0.5" stroke-dasharray="2 2"/>
+  <text x="422" y="560" font-size="11" fill="#222" text-anchor="start"><tspan font-weight="700">B</tspan>  Ø 48.54  cavity outer / foot outer</text>
 
-  <line x1="110" y1="645" x2="287.55" y2="645" stroke="#555" stroke-width="0.6"
+  <!-- C  Ø 44.51 -->
+  <line x1="110" y1="581" x2="332.55" y2="581" stroke="#666" stroke-width="0.6"
         marker-start="url(#dim)" marker-end="url(#dim)"/>
-  <text x="200" y="640" font-size="11" fill="#555" text-anchor="middle">D — Ø 35.51 (cavity inner / key inner)</text>
+  <line x1="332.55" y1="581" x2="418" y2="581" stroke="#ccc" stroke-width="0.5" stroke-dasharray="2 2"/>
+  <text x="422" y="585" font-size="11" fill="#222" text-anchor="start"><tspan font-weight="700">C</tspan>  Ø 44.51  lip inner / key STEP</text>
 
-  <line x1="110" y1="675" x2="179.45" y2="675" stroke="#555" stroke-width="0.6"
+  <!-- D  Ø 35.51 -->
+  <line x1="110" y1="606" x2="287.55" y2="606" stroke="#666" stroke-width="0.6"
         marker-start="url(#dim)" marker-end="url(#dim)"/>
-  <text x="145" y="670" font-size="11" fill="#555" text-anchor="middle">E — Ø 13.89 (post)</text>
+  <line x1="287.55" y1="606" x2="418" y2="606" stroke="#ccc" stroke-width="0.5" stroke-dasharray="2 2"/>
+  <text x="422" y="610" font-size="11" fill="#222" text-anchor="start"><tspan font-weight="700">D</tspan>  Ø 35.51  cavity inner / key inner</text>
 
-  <!-- ===== Notes block at the bottom — confirmed design choices ===== -->
-  <g transform="translate(620, 555)">
-    <rect x="-10" y="-25" width="570" height="195" fill="#fff9f0" stroke="#e4b860"/>
-    <text x="0" y="-8" font-size="12" font-weight="700" fill="#7a4f00">Confirmed design choices</text>
-    <text x="0" y="14"  font-size="11" fill="#5a3a00">• Foot extends OUTWARD (D..B) so it sits under the lip.</text>
-    <text x="0" y="32"  font-size="11" fill="#5a3a00">• key_arc = 6.5 mm — sized to the locked half of the 14 mm slot.</text>
-    <text x="0" y="50"  font-size="11" fill="#5a3a00">• key_depth = 7.0 mm — ~1 mm above the cavity floor (clearance, not bottomed-out).</text>
-    <text x="0" y="68"  font-size="11" fill="#5a3a00">• Twist angle is NOT in the model — cap orientation chosen by eye when mounting.</text>
-    <text x="0" y="92"  font-size="12" font-weight="700" fill="#7a4f00">Added in v2</text>
-    <text x="0" y="112" font-size="11" fill="#5a3a00">• Cap extended up to boss top: cap_t = 20.5 mm — Ø60 cylinder all the way up for grip.</text>
-    <text x="0" y="130" font-size="11" fill="#5a3a00">• Enclosed annular lightening pocket inside the cap (closed top, ~28 cm³ saved).</text>
-    <text x="0" y="148" font-size="11" fill="#5a3a00">• Bore depth raised to 18 mm — 1.85 mm air above post tip; keys + cap underside carry the seat.</text>
-    <text x="0" y="170" font-size="10" fill="#7a4f00" font-style="italic">Last updated 2026-06-01.</text>
-  </g>
+  <!-- E  Ø 13.89 -->
+  <line x1="110" y1="631" x2="179.45" y2="631" stroke="#666" stroke-width="0.6"
+        marker-start="url(#dim)" marker-end="url(#dim)"/>
+  <line x1="179.45" y1="631" x2="418" y2="631" stroke="#ccc" stroke-width="0.5" stroke-dasharray="2 2"/>
+  <text x="422" y="635" font-size="11" fill="#222" text-anchor="start"><tspan font-weight="700">E</tspan>  Ø 13.89  post</text>
+
 </svg>
