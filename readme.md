@@ -30,3 +30,20 @@ the real part. ASA is the recommended material for UV and salt-air
 durability; PETG works but weathers worse outdoors. The
 [`renderings/`](renderings/) folder has cross-section drawings and 3D
 previews if you want to see the geometry before printing.
+
+## Print orientation
+
+Two reasonable orientations, picked in your slicer (the .scad stays in
+its functional orientation; don't rotate the model itself):
+
+- **Fork up, cap floor on the bed.** The straightforward first print.
+  Supports only under the rounded fork heads; the keys hang down below
+  the cap floor and print with no overhang. Cleanest mating surface
+  against the base.
+- **Cap on its side, resting on the chamfered OD and the fork tips.**
+  Nicer-looking grip (layer lines wrap *around* the cylinder instead of
+  stacking up it), the thumbscrew hole through the fork fingers prints
+  as a true circle on every layer, and the pocket ceiling becomes a
+  side wall (no bridging). Costs you supports under the two keys, which
+  are now horizontal cantilevers, and the cap underside picks up vertical
+  layer texture. Worth trying once the coupon confirms the fit.
